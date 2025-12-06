@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockCSV.online - Download Free Stock Market Data in CSV Format</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                    <span class="text-xl font-bold">Stock<span class="text-blue-500">CSV</span>.online</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-slate-300 hover:text-white transition">Features</a>
+                    <a href="#how-it-works" class="text-slate-300 hover:text-white transition">How It Works</a>
+                    <a href="#pricing" class="text-slate-300 hover:text-white transition">Pricing</a>
+                    <a href="#faq" class="text-slate-300 hover:text-white transition">FAQ</a>
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-medium transition">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="gradient-bg pt-32 pb-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 rounded-full px-4 py-2 mb-6">
+                <i class="fas fa-bolt text-yellow-400"></i>
+                <span class="text-sm text-blue-300">Free Historical Stock Data</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Download Stock Market Data<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">in CSV Format</span>
+            </h1>
+            <p class="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
+                Get free historical stock data for any ticker symbol. Download clean, formatted CSV files ready for analysis in Excel, Python, or any other tool.
+            </p>
+
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-slate-800/50 p-2 rounded-2xl glow">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input 
+                                type="text" 
+                                id="stockSearch"
+                                placeholder="Enter stock symbol (e.g., AAPL, MSFT, GOOGL)" 
+                                class="w-full bg-slate-900 border border-slate-700 rounded-xl py-4 pl-12 pr-4 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 search-glow transition"
+                            >
+                        </div>
+                        <button 
+                            id="downloadBtn"
+                            class="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 px-8 py-4 rounded-xl font-semibold transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fas fa-download"></i>
+                            Download CSV
+                        </button>
+                    </div>
+                </div>
+                <p class="text-slate-500 text-sm mt-4">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Supports NYSE, NASDAQ, and major international exchanges
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">50K+</div>
+                    <div class="text-slate-400 text-sm">Stocks Available</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">20+</div>
+                    <div class="text-slate-400 text-sm">Years of Data</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">1M+</div>
+                    <div class="text-slate-400 text-sm">Downloads</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">100%</div>
+                    <div class="text-slate-400 text-sm">Free to Use</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 bg-slate-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl font-bold text-center mb-8">Popular Stock Downloads</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4" id="popularStocks">
+                </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-20 px-4 bg-slate-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose StockCSV?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Everything you need to get high-quality stock market data for your research and analysis.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-blue-500/50 transition">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Instant Download</h3>
+                    <p class="text-slate-400">Get your CSV file in seconds. No registration required, no waiting time.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-green-500/50 transition">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Clean Data</h3>
+                    <p class="text-slate-400">Pre-formatted, validated data ready for Excel, Python, R, or any analysis tool.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-purple-500/50 transition">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-history text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Historical Data</h3>
+                    <p class="text-slate-400">Access up to 20 years of historical OHLCV data for comprehensive analysis.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-yellow-500/50 transition">
+                    <div class="w-14 h-14 bg-yellow-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Global Coverage</h3>
+                    <p class="text-slate-400">Data from NYSE, NASDAQ, LSE, and 50+ international stock exchanges.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-cyan-500/50 transition">
+                    <div class="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-sync-alt text-cyan-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Daily Updates</h3>
+                    <p class="text-slate-400">Data is updated daily after market close with the latest trading information.</p>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-red-500/50 transition">
+                    <div class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-red-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">API Access</h3>
+                    <p class="text-slate-400">Programmatic access available for developers and automated systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-20 px-4 bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-slate-400">Get your stock data in three simple steps</p>
+            </div>
+            <div class="space-y-8">
+                <div class="flex items-start gap-6">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0">1</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Enter Stock Symbol</h3>
+                        <p class="text-slate-400">Type the ticker symbol of the stock you want data for (e.g., AAPL for Apple Inc.)</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0">2</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Select Date Range</h3>
+                        <p class="text-slate-400">Choose the time period for your data - from 1 day to 20+ years of historical data.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6">
+                    <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0">3</div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Download CSV</h3>
+                        <p class="text-slate-400">Click download and get your CSV file instantly. Open in Excel, import to Python, or use anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-slate-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">CSV Data Preview</h2>
+                <p class="text-slate-400">See what your downloaded data looks like</p>
+            </div>
+            <div class="bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden">
+                <div class="bg-slate-800 px-6 py-3 border-b border-slate-700 flex items-center gap-2">
+                    <i class="fas fa-file-csv text-green-500"></i>
+                    <span class="text-sm text-slate-300">AAPL_historical_data.csv</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-slate-800 text-slate-300">
+                            <tr>
+                                <th class="px-6 py-4">Date</th>
+                                <th class="px-6 py-4">Open</th>
+                                <th class="px-6 py-4">High</th>
+                                <th class="px-6 py-4">Low</th>
+                                <th class="px-6 py-4">Close</th>
+                                <th class="px-6 py-4">Adj Close</th>
+                                <th class="px-6 py-4">Volume</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800" id="dataPreview">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-20 px-4 bg-slate-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Simple Pricing</h2>
+                <p class="text-slate-400">Start free, upgrade when you need more</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700">
+                    <h3 class="text-xl font-semibold mb-2">Free</h3>
+                    <div class="text-4xl font-bold mb-6">$0<span class="text-lg text-slate-400">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> 10 downloads/day</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> 5 years historical data</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Daily OHLCV data</li>
+                        <li class="flex items-center gap-2 text-slate-400"><i class="fas fa-times text-slate-600"></i> API access</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-slate-600 hover:border-slate-500 transition">Get Started</button>
+                </div>
+                <div class="bg-gradient-to-b from-blue-900/50 to-slate-800 rounded-2xl p-8 border border-blue-500/50 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 px-4 py-1 rounded-full text-sm font-medium">Popular</div>
+                    <h3 class="text-xl font-semibold mb-2">Pro</h3>
+                    <div class="text-4xl font-bold mb-6">$19<span class="text-lg text-slate-400">/month</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Unlimited downloads</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> 20 years historical data</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Intraday data</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> API access</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 transition font-medium">Subscribe</button>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700">
+                    <h3 class="text-xl font-semibold mb-2">Enterprise</h3>
+                    <div class="text-4xl font-bold mb-6">Custom</div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Everything in Pro</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Dedicated support</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> Custom data feeds</li>
+                        <li class="flex items-center gap-2 text-slate-300"><i class="fas fa-check text-green-500"></i> SLA guarantee</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border border-slate-600 hover:border-slate-500 transition">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 px-4 bg-slate-800/50">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+            </div>
+            <div class="space-y-4" id="faqList">
+                </div>
+        </div>
+    </section>
+
+    <footer class="py-12 px-4 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-chart-line text-blue-500 text-xl"></i>
+                        <span class="text-lg font-bold">Stock<span class="text-blue-500">CSV</span>.online</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">Free stock market data downloads in CSV format for traders, analysts, and developers.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition">API Docs</a></li>
+                        <li><a href="#" class="hover:text-white transition">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Stock List</a></li>
+                        <li><a href="#" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition">Data Sources</a></li>
+                        <li><a href="#" class="hover:text-white transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">© 2026 StockCSV.online. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-github text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Download started!</span>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
